@@ -1,0 +1,19 @@
+body {
+    box-sizing: border-box;
+    min-height: 100svh;
+    margin: 0;
+    padding: 1.5rem;
+    display: grid;
+    place-content: center;
+    gap: 1rem;
+    text-align: center;
+    font: 1.1rem/1.6 system-ui, sans-serif;
+    color: #f5eedf;
+    background: radial-gradient(ellipse at center, #263849, transparent 70%),
+                radial-gradient(#344652 1px, transparent 1px) 0 0 / 18px 18px #101923;
+}
+h1 { margin: 0; font: bold clamp(2rem, 8vw, 4rem)/1.1 Georgia, serif; }
+p { max-width: 44ch; margin: 0 auto; }
+a { color: #ffd287; text-underline-offset: 0.2em; }
+div > a { display: inline-block; padding: 0.5em 1.4em; border: 1px solid; border-radius: 0.4em; }
+a:hover, a:focus-visible { color: white; }

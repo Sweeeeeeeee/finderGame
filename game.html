@@ -1,14 +1,41 @@
 <html>
-  <head>
-    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
-  </head>
-  <body>
-    <a-scene>
-      <a-box position="-1 0.5 -3" rotation="0 45 0" color="#4CC3D9"></a-box>
-      <a-sphere position="0 1.25 -5" radius="1.25" color="#EF2D5E"></a-sphere>
-      <a-cylinder position="1 0.75 -3" radius="0.5" height="1.5" color="#FFC65D"></a-cylinder>
-      <a-plane position="0 0 -4" rotation="-90 0 0" width="4" height="4" color="#7BC8A4"></a-plane>
-      <a-sky color="#ECECEC"></a-sky>
-    </a-scene>
-  </body>
+    <head>
+        <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    </head>
+    
+    <body>
+        <div id="debug" hidden></div>
+        <dialog id="door-dialog">
+            <form id="door-form">
+                <label>
+                    Enter the 4 digit code:
+                    <input name="code" inputmode="numeric" pattern="[0-9]{4}"
+                    maxlength="4" required autocomplete="off" type="password">
+                </label>
+
+                <button type="submit">Unlock</button>
+                <button type="button" id="close-keypad">Close</button>
+                <p id="door-message" role="status"></p>
+            </form>
+        </dialog>
+
+    <script src="./door.js" defer></script>
+        <a-scene cursor="rayOrigin: mouse" raycaster="objects: #room, .clickable">
+            <a-camera position="0 1.6 0" collision-detector></a-camera>
+
+            <a-entity id="room" class="wall"
+                onclick="console.log('Door position:', event.detail.intersection.point.toArray())"
+                rotation="0 90 0"
+                gltf-model="url(https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Sponza/glTF/Sponza.gltf)">
+            </a-entity>
+
+            <a-sphere id="keypad" class="clickable"
+                position="4.62 1.20 0.78" radius="0.10" color="orange">
+            </a-sphere>
+    
+            <a-sky color="#ECECEC"></a-sky>
+        </a-scene>
+    </body>
+
+    <script src="./walls.js"></script>
 </html>
